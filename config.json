@@ -1,4 +1,7 @@
 {
-  "version": 1,
-  "news": "Разработка идет полным ходом. Играй на HYPE RUSSIA - Играй по своему!"
+  "version": 2,
+  "news": "Добро пожаловать на Hype Russia!",
+  "serverHost": "178.130.53.114",
+  "serverPort": 1177,
+  "clientPackage": ""
 }
