@@ -17,7 +17,7 @@ import kotlin.concurrent.thread
 
 class MainActivity : Activity() {
 
-    private val configUrl = "https://ВАШ-НИК.github.io/compie-bro/config.json"
+    private val configUrl = "https://compie-bro.github.io/hrlaucher/config.json"
 
     private fun dp(v: Int) = (v * resources.displayMetrics.density).toInt()
 
