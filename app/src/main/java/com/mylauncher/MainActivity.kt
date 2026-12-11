@@ -97,8 +97,20 @@ class MainActivity : Activity() {
             }
             val json = JSONObject(text)
             runOnUiThread {
-                news.text = json.optString("news", "Нет новостей")
-            }
+    val host = json.optString("serverHost")
+    val port = json.optInt("serverPort")
+    news.text = json.optString("news", "Нет новостей") + "\n\nСервер: $host:$port"
+
+    play.setOnClickListener {
+        val game = packageManager.getLaunchIntentForPackage(json.optString("clientPackage"))
+        if (game == null) {
+            android.widget.Toast.makeText(this, "Клиент игры не установлен", android.widget.Toast.LENGTH_LONG).show()
+        } else {
+            game.putExtra("host", host)
+            game.putExtra("port", port)
+            startActivity(game)
         }
+    }
+}
     }
 }
